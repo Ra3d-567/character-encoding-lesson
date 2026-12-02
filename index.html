@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>التمثيل الرقمي للحروف - الوسيلة التعليمية</title>
+<style>
+:root{--ink:#251f21;--ink2:#585254;--hair:#eae9ea;--teal:#3f8a79;--red:#ed313e;--sand:#f4efec}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sand);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-size:19px;line-height:1.8}
+.wrap{max-width:960px;margin:0 auto;background:#fff;min-height:100vh;padding:24px 22px 48px}
+h1{font-size:34px;margin:8px 0 4px;line-height:1.4}
+h2{font-size:26px;margin:36px 0 10px;line-height:1.5}
+.sub{color:var(--ink2);margin:0}
+.team{font-weight:600;margin:6px 0}
+.tabs{display:flex;position:sticky;top:0;background:#fff;border-bottom:1px solid var(--hair);margin-top:18px;z-index:3}
+.tabs button{flex:1;min-height:56px;font:inherit;font-weight:700;font-size:20px;background:none;border:0;color:var(--ink2);cursor:pointer}
+.tabs button.on{color:var(--ink);box-shadow:inset 0 -3px 0 var(--teal)}
+.key{border-inline-start:4px solid var(--teal);padding:6px 14px;font-weight:600;margin:14px 0;background:#f8fbfa}
+.note{background:var(--sand);border-radius:8px;padding:12px 16px;margin:14px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{border:1px solid var(--hair);padding:10px 12px;text-align:start;vertical-align:top}
+th{background:var(--sand)}
+input[type=text]{width:100%;font:inherit;font-size:22px;padding:10px 14px;border:1px solid var(--ink2);border-radius:6px;direction:ltr;text-align:left}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:14px 0}
+.card{border:1px solid var(--hair);border-radius:8px;padding:12px;font-size:16px}
+.ch{font-size:40px;font-weight:700;text-align:center;color:var(--teal);direction:ltr}
+.ln{display:flex;justify-content:space-between;gap:8px;padding-top:3px}.ln span:first-child{color:var(--ink2)}
+.ln bdi{direction:ltr}
+.q{border-top:1px solid var(--hair);padding:20px 0}
+.qh{display:flex;gap:12px;font-size:22px;font-weight:700}
+.qn{flex:none;min-width:36px;height:36px;border-radius:18px;background:var(--sand);display:inline-flex;align-items:center;justify-content:center;font-size:17px}
+.opts{display:grid;gap:10px;margin-top:14px}
+@media(min-width:768px){.opts{grid-template-columns:1fr 1fr}}
+.opt{display:flex;gap:12px;align-items:center;text-align:start;min-height:58px;padding:10px 14px;font:inherit;font-size:19px;color:var(--ink);background:#fff;border:1px solid var(--hair);border-radius:8px;cursor:pointer}
+.opt:not(:disabled):hover{background:var(--sand)}
+.opt .l{flex:none;width:32px;height:32px;border-radius:16px;border:1px solid var(--hair);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+.opt.right{border-color:var(--teal);background:rgba(63,138,121,.15)}
+.opt.wrong{border-color:var(--red);background:rgba(237,49,62,.08)}
+.opt.dim{opacity:.55}.opt:disabled{cursor:default}
+.fb{margin-top:12px;padding:12px 14px;border-radius:8px;background:var(--sand)}
+.fb.right b{color:var(--teal)}.fb.wrong b{color:var(--red)}
+.btn{min-height:54px;padding:0 24px;font:inherit;font-size:19px;font-weight:700;color:var(--ink);background:#fff;border:1px solid var(--ink);border-radius:4px;cursor:pointer}
+.btn.p{background:var(--ink);color:#fff}.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.score{text-align:center;padding:20px;background:var(--sand);border-radius:8px;font-size:22px}
+.big{font-size:60px;font-weight:700;color:var(--teal);line-height:1.2}
+footer{margin-top:40px;color:var(--ink2);font-size:16px}
+.hide{display:none}
+bdi.l{direction:ltr}
+body{background:#eef2f7}
+.app{max-width:1180px;margin:0 auto;padding:0 16px 40px}
+.top{position:sticky;top:0;z-index:5;background:#14305a;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 18px;border-radius:0 0 14px 14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:12px;background:#f2b705;color:#14305a;font-weight:800;font-size:24px;display:inline-flex;align-items:center;justify-content:center}
+.bt{font-weight:800;font-size:20px;line-height:1.3}.bs{font-size:14px;opacity:.8;line-height:1.3}
+.top .tabs{position:static;border:0;margin:0;background:none;display:flex;gap:6px}
+.top .tabs button{flex:none;min-height:44px;padding:0 22px;border-radius:999px;color:#fff;font-size:18px;box-shadow:none}
+.top .tabs button.on{background:#f2b705;color:#14305a;box-shadow:none}
+.hero{background:linear-gradient(135deg,#1d4e89,#14305a);color:#fff;border-radius:16px;padding:26px 24px;margin:16px 0}
+.hero h1{margin:0 0 6px;font-size:38px}.hero .lead{margin:0 0 8px;font-size:21px;opacity:.95}.hero .team{margin:0;color:#f2b705;font-weight:700}
+.layout{display:grid;grid-template-columns:270px 1fr;gap:16px;align-items:start}
+.layout.hide{display:none}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.side{display:flex;overflow-x:auto;gap:6px;padding:8px!important;position:static!important}.side .sidet{display:none}.nv{flex:none;width:auto!important}.hero h1{font-size:28px}}
+.side{background:#fff;border-radius:14px;padding:12px;position:sticky;top:84px;box-shadow:0 1px 4px rgba(20,48,90,.08)}
+.sidet{font-weight:800;padding:6px 8px;color:#14305a}
+.nv{display:flex;align-items:center;gap:10px;width:100%;text-align:start;font:inherit;font-size:17px;padding:9px 10px;border:0;background:none;border-radius:10px;cursor:pointer;color:var(--ink);min-height:48px}
+.nv:hover{background:#eef2f7}.nv.on{background:#e3edf9;font-weight:700;color:#14305a}.nv.done .nb{background:#2e9e7f;color:#fff}
+.nb{flex:none;width:30px;height:30px;border-radius:15px;background:#dfe6ef;display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:700}
+.nv.on .nb{background:#14305a;color:#fff}
+.gox{margin-top:8px;background:#f2b705;font-weight:800}.gox:hover{background:#e0a900}
+.main{background:#fff;border-radius:14px;padding:20px 24px 28px;box-shadow:0 1px 4px rgba(20,48,90,.08)}
+.bar{height:8px;background:#e3e9f1;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#2e9e7f;transition:width .35s}
+.stepcount{color:var(--ink2);font-size:15px;margin:8px 0 0}
+.step{display:none}.step.on{display:block;animation:fi .3s}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.step h2{margin-top:10px;color:#14305a}
+.key{border-inline-start:5px solid #f2b705;background:#fff8e1}
+.note{background:#eef5fb}
+th{background:#e3edf9;color:#14305a}
+.pn{justify-content:space-between;margin-top:26px;border-top:1px solid var(--hair);padding-top:18px}
+.btn.p{background:#14305a;border-color:#14305a}
+.card{background:#fafcff;border-color:#d6e1ee}.ch{color:#14305a}
+.score{background:#e3f4ee}.big{color:#2e9e7f}
+footer{text-align:center;padding:16px}
+</style></head><body><div class="app">
+<header class="top"><div class="brand"><span class="logo">ح</span><div><div class="bt">منصة الدرس التفاعلي</div><div class="bs">كتاب دراسة المعلومات · الدرس الرابع</div></div></div>
+<nav class="tabs"><button id="tl" class="on" type="button">الشرح</button><button id="te" type="button">الامتحان</button></nav></header>
+<section class="hero"><h1>التمثيل الرقمي للحروف</h1><p class="lead">الوسيلة التعليمية لدرس التمثيل الرقمي للحروف، للتربية الميدانية</p>
+<p class="team">إعداد: محمد كمال السيد احمد، مروان ابراهيم احمد، يوسف احمد فهمي</p></section>
+
+<div id="learn" class="layout"><aside class="side"><div class="sidet">محتوى الدرس</div><button type="button" class="nv" data-i="0"><span class="nb">1</span><span>كود الحرف ونظام الكود</span></button><button type="button" class="nv" data-i="1"><span class="nb">2</span><span>ASCII مقابل Unicode</span></button><button type="button" class="nv" data-i="2"><span class="nb">3</span><span>مثال Hello وحوّل بنفسك</span></button><button type="button" class="nv" data-i="3"><span class="nb">4</span><span>الترميز وفك الترميز</span></button><button type="button" class="nv" data-i="4"><span class="nb">5</span><span>تلف الحروف (Character Corruption)</span></button><button type="button" class="nv" data-i="5"><span class="nb">6</span><span>الخط (Font)</span></button><button type="button" class="nv" data-i="6"><span class="nb">★</span><span>ملخص الدرس</span></button><button class="nv gox" type="button" id="go"><span class="nb">✎</span><span>ابدأ الامتحان</span></button></aside>
+<div class="main"><div class="bar"><i id="pb"></i></div><div class="stepcount" id="sc2"></div><section class="step" data-i="0"><h2>١. كود الحرف ونظام الكود</h2>
+<p>الكمبيوتر مبيفهمش غير الأرقام. عشان يخزّن الحروف، كل حرف أو رمز بياخد رقم.</p>
+<div class="key">كود الحرف (Character Code): قيمة رقمية فريدة مخصصة لكل حرف أو رمز.</div>
+<div class="key">نظام كود الحروف (Character Code System): بيلخص التطابق بين الحروف وأكوادها.</div>
+<div class="note"><b>تشبيه بسيط:</b> زي دفتر تليفونات: كل اسم ليه رقم. نظام الكود هو الدفتر نفسه، وكود الحرف هو الرقم المقابل للحرف.</div>
+
+</section><section class="step" data-i="1"><h2>٢. ASCII مقابل Unicode</h2>
+<table><tr><th></th><th>ASCII (أسكي)</th><th>Unicode (يونيكود)</th></tr>
+<tr><th>الاسم الكامل</th><td>American Standard Code</td><td>Universal Encoding</td></tr>
+<tr><th>بيمثل إيه</th><td>حروف الإنجليزية فقط (A-Z, a-z, 0-9) والرموز وأحرف التحكم</td><td>حروف كل لغات العالم في كود واحد</td></tr>
+<tr><th>اللغات الأخرى</th><td>مش بيدعمها</td><td>بيدعمها</td></tr>
+<tr><th>الصيغ</th><td>لا يوجد</td><td>UTF-8 و UTF-16</td></tr></table>
+<div class="note"><b>مثال:</b> الحرف العربي «ب» مالوش كود في ASCII، لكنه موجود في Unicode.</div>
+<div class="note"><b>كم حرف في البايت الواحد؟</b> البايت = 8 بت، يعني 2 أس 8 = 256 حالة، فالبايت الواحد يقدر يمثل 256 نوع من الحروف.</div>
+
+</section><section class="step" data-i="2"><h2>٣. مثال Hello وحوّل بنفسك</h2>
+<p>النص <bdi class="l">Hello</bdi> بيتحول في ASCII (بالنظام السداسي عشر) إلى: <bdi class="l">H=48, e=65, l=6C, l=6C, o=6F</bdi>.</p>
+<p><b>محوّل الحروف إلى أكواد</b> (اكتب أي حروف، حتى 12 حرف):</p>
+<input type="text" id="inp" value="Hello" maxlength="40" aria-label="النص">
+<div class="grid" id="out"></div>
+<p>جرّب حرف عربي وشوف إزاي ASCII مبيدعمهوش، بينما Unicode يدعمه.</p>
+
+</section><section class="step" data-i="3"><h2>٤. الترميز وفك الترميز</h2>
+<table><tr><th></th><th>Encoding (ترميز)</th><th>Decoding (فك الترميز)</th></tr>
+<tr><th>المعنى</th><td>تمثيل سلسلة نصية بأكواد الحروف</td><td>العكس: استرجاع النص من الأكواد</td></tr>
+<tr><th>الاتجاه</th><td>نص ← أكواد</td><td>أكواد ← نص</td></tr>
+<tr><th>مثال</th><td><bdi class="l">Hello ← 48 65 6C 6C 6F</bdi></td><td><bdi class="l">48 65 6C 6C 6F ← Hello</bdi></td></tr></table>
+
+</section><section class="step" data-i="4"><h2>٥. تلف الحروف (Character Corruption)</h2>
+<div class="key">تلف الحروف: خطأ ينتج عن عدم تطابق طريقة الترميز مع طريقة فك الترميز.</div>
+<p>لو النص اتكتب بطريقة وانفتح بطريقة تانية، الأرقام هي هي بس الحروف بتبان غلط. شوف المثال:</p>
+<table><tr><th>الكلمة الأصلية</th><td id="c1"></td></tr><tr><th>أكوادها (UTF-8)</th><td id="c2" style="direction:ltr;text-align:right"></td></tr><tr><th>فك الترميز بطريقة غلط</th><td id="c3" style="direction:ltr;text-align:right"></td></tr></table>
+<p>الرموز الغريبة في النتيجة هي تلف الحروف. الحل إن الفك يكون بنفس طريقة الترميز.</p>
+
+</section><section class="step" data-i="5"><h2>٦. الخط (Font)</h2>
+<div class="key">الخط (Font): بيانات شكل الحرف المقابل لكوده.</div>
+<p>الكود بيحدد أنهي حرف، والخط بيحدد شكله على الشاشة. نفس الكود ممكن يظهر بأشكال مختلفة حسب الخط. أمثلة من الدرس: <bdi class="l">Sans-serif</bdi> و <bdi class="l">Serif</bdi>.</p>
+
+</section><section class="step" data-i="6"><h2>ملخص الدرس</h2>
+<ol><li>كود الحرف: رقم فريد لكل حرف، ونظام الكود يلخص التطابق بين الحروف وأكوادها.</li>
+<li>ASCII للإنجليزية فقط، وUnicode لكل لغات العالم (صيغه UTF-8 وUTF-16).</li>
+<li>الترميز: نص إلى أكواد. فك الترميز: أكواد إلى نص.</li>
+<li>تلف الحروف يحصل لما الترميز وفك الترميز مش متطابقين.</li>
+<li>الخط (Font) هو شكل الحرف المقابل لكوده.</li>
+<li>البايت الواحد يمثل 256 نوع من الحروف.</li></ol>
+</section>
+<div class="row pn"><button class="btn" type="button" id="prev">السابق</button><button class="btn p" type="button" id="next">التالي</button></div></div></div>
+
+<div id="exam" class="hide main">
+<h2>الامتحان: اختر الإجابة الصحيحة</h2>
+<p>10 أسئلة اختيار من متعدد. التصحيح فوري بعد كل إجابة، وما تقدرش تغيّرها. الدرجة النهائية تظهر بعد آخر سؤال.</p>
+<p class="sub" id="prog" role="status"></p>
+<div id="qs"></div>
+<h2>درجتك</h2>
+<p id="rem"></p>
+<div class="row"><button class="btn p" type="button" id="fin" disabled>اعرض الدرجة النهائية</button></div>
+<div id="sc" class="score hide" role="status"></div>
+<div class="row"><button class="btn" type="button" id="retry">إعادة المحاولة</button><button class="btn" type="button" id="back">الرجوع للشرح</button></div>
+</div>
+<footer>التربية الميدانية، قسم تكنولوجيا التعليم. إعداد: محمد كمال السيد احمد، مروان ابراهيم احمد، يوسف احمد فهمي.</footer>
+</div>
+<script>
+const Q=[{"n": 1, "q": "القيمة الرقمية الفريدة المخصصة لكل حرف تسمى:", "options": ["Character code (كود الحرف)", "Font (الخط)", "Pixel (بكسل)", "Frequency (التردد)"], "answer": 0, "why": "كود الحرف (Character Code) هو قيمة رقمية فريدة بتتخصص لكل حرف أو رمز."}, {"n": 2, "q": "نظام الترميز الذي يمثل حروف اللغة الإنجليزية فقط هو:", "options": ["Unicode (يونيكود)", "ASCII (أسكي)", "UTF-16", "PCM"], "answer": 1, "why": "ASCII بيمثل حروف الإنجليزية (A-Z, a-z, 0-9) والرموز وأحرف التحكم، وما بيدعمش اللغات التانية."}, {"n": 3, "q": "المعيار الذي يوحد حروف جميع لغات العالم في كود واحد هو:", "options": ["ASCII (أسكي)", "Unicode (يونيكود)", "Hexadecimal (سداسي عشري)", "Binary (ثنائي)"], "answer": 1, "why": "يونيكود (Unicode) معيار بيجمع حروف كل لغات العالم في كود واحد."}, {"n": 4, "q": "تمثيل سلسلة نصية بأكواد الحروف يسمى:", "options": ["Encoding (ترميز)", "Decoding (فك الترميز)", "Compression (ضغط)", "Decompression (فك الضغط)"], "answer": 0, "why": "الترميز (Encoding) هو تمثيل النص بأكواد الحروف."}, {"n": 5, "q": "عكس عملية الترميز يسمى:", "options": ["Decoding (فك الترميز)", "Sampling (اختزال)", "Quantization (تكميم)", "Structuring (هيكلة)"], "answer": 0, "why": "فك الترميز (Decoding) هو العكس: استرجاع النص من الأكواد."}, {"n": 6, "q": "الظاهرة الناتجة عن عدم تطابق طريقة الترميز وفك الترميز تسمى:", "options": ["Character corruption (تلف الحروف)", "Jaggies (تدرج الحواف)", "Lossy compression (ضغط مع فقد)", "Stress (إجهاد)"], "answer": 0, "why": "لما الترميز وفك الترميز مش بنفس الطريقة بتظهر حروف مشوهة، واسمها Character Corruption."}, {"n": 7, "q": "بيانات شكل الحروف المقابلة لأكواد الحروف تسمى:", "options": ["Font (الخط)", "Pixel (بكسل)", "Frame (إطار)", "Resolution (دقة)"], "answer": 0, "why": "الخط (Font) هو بيانات شكل الحرف المقابل لكوده. أمثلة: Sans-serif وSerif."}, {"n": 8, "q": "إذا لم تُستخدم تقنيات خاصة، فإن 1 بايت يمكنه تمثيل:", "options": ["64 نوعًا من الحروف", "128 نوعًا من الحروف", "256 نوعًا من الحروف", "512 نوعًا من الحروف"], "answer": 2, "why": "البايت الواحد 8 بت، و 2 أس 8 = 256 حالة، يعني 256 نوع من الحروف. (الحساب ده من القاعدة، مش مكتوب في صفحة الشرح.)"}, {"n": 9, "q": "من صيغ معيار يونيكود:", "options": ["UTF-8 و UTF-16", "JPEG و PNG", "MP3 و WAV", "PCM و LZ"], "answer": 0, "why": "يونيكود له صيغ زي UTF-8 وUTF-16."}, {"n": 10, "q": "ما الذي يلخص التطابق بين الحروف وأكوادها؟", "options": ["Character code system (نظام كود الحروف)", "Color system (نظام الألوان)", "Compression system (نظام الضغط)", "Audio encoding system (نظام ترميز الصوت)"], "answer": 0, "why": "نظام كود الحروف (Character Code System) هو اللي بيلخص التطابق بين الحروف وأكوادها."}];
+const $=id=>document.getElementById(id);
+const hex=n=>n.toString(16).toUpperCase().padStart(2,'0');
+const L=['أ','ب','ج','د'];
+function tab(t){$('learn').classList.toggle('hide',t!=='learn');$('exam').classList.toggle('hide',t!=='exam');$('tl').classList.toggle('on',t==='learn');$('te').classList.toggle('on',t==='exam');window.scrollTo(0,0)}
+$('tl').onclick=()=>tab('learn');$('te').onclick=()=>tab('exam');$('go').onclick=()=>tab('exam');$('back').onclick=()=>tab('learn');
+function conv(){const chars=Array.from($('inp').value).slice(0,12);const o=$('out');o.innerHTML='';
+chars.forEach(ch=>{const b=Array.from(new TextEncoder().encode(ch));const cp=ch.codePointAt(0);const c=document.createElement('div');c.className='card';
+const row=(a,v)=>'<div class="ln"><span>'+a+'</span><bdi>'+v+'</bdi></div>';
+let h='<div class="ch"></div>';
+if(cp<128)h+=row('عشري',b[0])+row('سداسي عشر',hex(b[0]))+row('ثنائي',b[0].toString(2).padStart(8,'0'));
+else h+=row('ASCII','مش موجود')+row('Unicode','U+'+cp.toString(16).toUpperCase().padStart(4,'0'))+row('UTF-8',b.map(hex).join(' '));
+c.innerHTML=h;c.querySelector('.ch').textContent=ch===' '?'␣':ch;o.appendChild(c)})}
+$('inp').oninput=conv;conv();
+(function(){const w='مرحبا';const b=Array.from(new TextEncoder().encode(w));$('c1').textContent=w;$('c2').textContent=b.map(hex).join(' ');$('c3').textContent=b.map(x=>String.fromCharCode(x)).join('')})();
+let picked,done;
+function render(){const root=$('qs');root.innerHTML='';
+Q.forEach((q,qi)=>{const p=picked[qi];const s=document.createElement('section');s.className='q';
+s.innerHTML='<div class="qh"><span class="qn">'+q.n+'</span><span></span></div><div class="opts"></div>';
+s.querySelector('.qh span:last-child').textContent=q.q;
+const opts=s.querySelector('.opts');
+q.options.forEach((o,oi)=>{const bt=document.createElement('button');bt.type='button';
+let st='';if(p!==null)st=oi===q.answer?'right':oi===p?'wrong':'dim';
+bt.className='opt '+st;bt.disabled=p!==null;
+bt.innerHTML='<span class="l"></span><span></span>';bt.children[0].textContent=L[oi];bt.children[1].textContent=o;
+bt.onclick=()=>{if(picked[qi]===null){picked[qi]=oi;render()}};opts.appendChild(bt)});
+if(p!==null){const f=document.createElement('div');f.className='fb '+(p===q.answer?'right':'wrong');f.setAttribute('role','status');
+f.innerHTML='<b></b><div></div>';f.children[0].textContent=p===q.answer?'إجابة صحيحة':'إجابة غلط. الصح: '+L[q.answer];f.children[1].textContent=q.why;s.appendChild(f)}
+root.appendChild(s)});
+const n=picked.filter(x=>x!==null).length;
+$('prog').textContent='تمت الإجابة على '+n+' من '+Q.length;
+$('rem').textContent=n<Q.length?'باقي '+(Q.length-n)+' أسئلة.':'خلصت كل الأسئلة.';
+$('fin').disabled=n<Q.length;
+const sc=$('sc');sc.classList.toggle('hide',!done);
+if(done){const s=picked.reduce((a,x,i)=>a+(x===Q[i].answer?1:0),0);const pc=Math.round(s/Q.length*100);
+sc.innerHTML='<div class="big"></div><div></div>';sc.children[0].textContent=s+' / '+Q.length;
+sc.children[1].textContent=pc+'٪ '+(s===10?'ممتاز، كله صح':s>=8?'جيد جدًا':s>=5?'كويس، راجع الأسئلة الغلط':'محتاج مراجعة للشرح');$('fin').classList.add('hide')}else $('fin').classList.remove('hide')}
+function reset(){picked=Q.map(()=>null);done=false;render()}
+$('fin').onclick=()=>{done=true;render()};
+$('retry').onclick=()=>{reset();window.scrollTo(0,0)};
+reset();
+let cur=0;const steps=[...document.querySelectorAll('.step')],navs=[...document.querySelectorAll('.nv[data-i]')];const seen=new Set();
+function show(i){cur=Math.max(0,Math.min(steps.length-1,i));seen.add(cur);steps.forEach((s,k)=>s.classList.toggle('on',k===cur));
+navs.forEach((n,k)=>{n.classList.toggle('on',k===cur);n.classList.toggle('done',seen.has(k)&&k!==cur)});
+$('pb').style.width=((cur+1)/steps.length*100)+'%';
+$('sc2').textContent='الخطوة '+(cur+1)+' من '+steps.length;
+$('prev').disabled=cur===0;
+$('next').textContent=cur===steps.length-1?'ابدأ الامتحان':'التالي';
+window.scrollTo(0,0)}
+navs.forEach(n=>n.onclick=()=>show(+n.dataset.i));
+$('prev').onclick=()=>show(cur-1);
+$('next').onclick=()=>{cur===steps.length-1?tab('exam'):show(cur+1)};
+document.addEventListener('keydown',e=>{if($('learn').classList.contains('hide')||e.target.tagName==='INPUT')return;if(e.key==='ArrowLeft')show(cur+1);if(e.key==='ArrowRight')show(cur-1)});
+show(0);
+</script></body></html>
