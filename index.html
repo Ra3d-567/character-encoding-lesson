@@ -72,6 +72,7 @@ body{background:#eef2f7}
 .step{display:none}.step.on{display:block;animation:fi .3s}
 @keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .step h2{margin-top:10px;color:#14305a}
+#learn{font-size:20px}#c2,#c3{direction:ltr}#learn th,#learn td{text-align:start}
 .key{border-inline-start:5px solid #f2b705;background:#fff8e1}
 .note{background:#eef5fb}
 th{background:#e3edf9;color:#14305a}
@@ -86,55 +87,34 @@ footer{text-align:center;padding:16px}
 <section class="hero"><h1>التمثيل الرقمي للحروف</h1><p class="lead">الوسيلة التعليمية لدرس التمثيل الرقمي للحروف، للتربية الميدانية</p>
 <p class="team">إعداد: محمد كمال السيد احمد، مروان ابراهيم احمد، يوسف احمد فهمي</p></section>
 
-<div id="learn" class="layout"><aside class="side"><div class="sidet">محتوى الدرس</div><button type="button" class="nv" data-i="0"><span class="nb">1</span><span>كود الحرف ونظام الكود</span></button><button type="button" class="nv" data-i="1"><span class="nb">2</span><span>ASCII مقابل Unicode</span></button><button type="button" class="nv" data-i="2"><span class="nb">3</span><span>مثال Hello وحوّل بنفسك</span></button><button type="button" class="nv" data-i="3"><span class="nb">4</span><span>الترميز وفك الترميز</span></button><button type="button" class="nv" data-i="4"><span class="nb">5</span><span>تلف الحروف (Character Corruption)</span></button><button type="button" class="nv" data-i="5"><span class="nb">6</span><span>الخط (Font)</span></button><button type="button" class="nv" data-i="6"><span class="nb">★</span><span>ملخص الدرس</span></button><button class="nv gox" type="button" id="go"><span class="nb">✎</span><span>ابدأ الامتحان</span></button></aside>
-<div class="main"><div class="bar"><i id="pb"></i></div><div class="stepcount" id="sc2"></div><section class="step" data-i="0"><h2>١. كود الحرف ونظام الكود</h2>
-<p>الكمبيوتر مبيفهمش غير الأرقام. عشان يخزّن الحروف، كل حرف أو رمز بياخد رقم.</p>
-<div class="key">كود الحرف (Character Code): قيمة رقمية فريدة مخصصة لكل حرف أو رمز.</div>
-<div class="key">نظام كود الحروف (Character Code System): بيلخص التطابق بين الحروف وأكوادها.</div>
-<div class="note"><b>تشبيه بسيط:</b> زي دفتر تليفونات: كل اسم ليه رقم. نظام الكود هو الدفتر نفسه، وكود الحرف هو الرقم المقابل للحرف.</div>
-
-</section><section class="step" data-i="1"><h2>٢. ASCII مقابل Unicode</h2>
-<table><tr><th></th><th>ASCII (أسكي)</th><th>Unicode (يونيكود)</th></tr>
-<tr><th>الاسم الكامل</th><td>American Standard Code</td><td>Universal Encoding</td></tr>
-<tr><th>بيمثل إيه</th><td>حروف الإنجليزية فقط (A-Z, a-z, 0-9) والرموز وأحرف التحكم</td><td>حروف كل لغات العالم في كود واحد</td></tr>
-<tr><th>اللغات الأخرى</th><td>مش بيدعمها</td><td>بيدعمها</td></tr>
-<tr><th>الصيغ</th><td>لا يوجد</td><td>UTF-8 و UTF-16</td></tr></table>
-<div class="note"><b>مثال:</b> الحرف العربي «ب» مالوش كود في ASCII، لكنه موجود في Unicode.</div>
-<div class="note"><b>كم حرف في البايت الواحد؟</b> البايت = 8 بت، يعني 2 أس 8 = 256 حالة، فالبايت الواحد يقدر يمثل 256 نوع من الحروف.</div>
-
-</section><section class="step" data-i="2"><h2>٣. مثال Hello وحوّل بنفسك</h2>
-<p>النص <bdi class="l">Hello</bdi> بيتحول في ASCII (بالنظام السداسي عشر) إلى: <bdi class="l">H=48, e=65, l=6C, l=6C, o=6F</bdi>.</p>
-<p><b>محوّل الحروف إلى أكواد</b> (اكتب أي حروف، حتى 12 حرف):</p>
-<input type="text" id="inp" value="Hello" maxlength="40" aria-label="النص">
+<div id="learn" class="layout" dir="ltr" lang="en"><aside class="side"><div class="sidet">Lesson contents</div><button type="button" class="nv" data-i="0"><span class="nb">1</span><span>Character Codes</span></button><button type="button" class="nv" data-i="1"><span class="nb">2</span><span>ASCII vs Unicode</span></button><button type="button" class="nv" data-i="2"><span class="nb">3</span><span>The Hello Example</span></button><button type="button" class="nv" data-i="3"><span class="nb">4</span><span>Encoding & Decoding</span></button><button type="button" class="nv" data-i="4"><span class="nb">5</span><span>Character Corruption</span></button><button type="button" class="nv" data-i="5"><span class="nb">6</span><span>Font</span></button><button type="button" class="nv" data-i="6"><span class="nb">★</span><span>Summary</span></button><button class="nv gox" type="button" id="go"><span class="nb">&#9998;</span><span>Start the exam</span></button></aside>
+<div class="main"><div class="bar"><i id="pb"></i></div><div class="stepcount" id="sc2"></div><section class="step" data-i="0"><h2>Character Code & Character Code System</h2><p>A computer only understands numbers, so every character or symbol is stored as a number.</p>
+<div class="key"><b>Character Code:</b> a unique numerical value assigned to each character or symbol.</div>
+<div class="key"><b>Character Code System:</b> summarizes the correspondence between characters and their codes.</div>
+<div class="note"><b>Think of it like a phone book:</b> each name has a number. The code system is the book, and the character code is the number next to the character.</div></section><section class="step" data-i="1"><h2>ASCII vs Unicode</h2><table><tr><th></th><th>ASCII</th><th>Unicode</th></tr>
+<tr><th>Stands for</th><td>American Standard Code</td><td>Universal Encoding</td></tr>
+<tr><th>Represents</th><td>Only English-language characters (A-Z, a-z, 0-9), symbols, and control characters</td><td>A standard that consolidates the characters of all world languages into a single code</td></tr>
+<tr><th>Other languages</th><td>Not supported</td><td>Supported</td></tr>
+<tr><th>Formats</th><td>None</td><td>UTF-8 and UTF-16</td></tr></table>
+<div class="note"><b>Example:</b> the Arabic letter "ب" has no code in ASCII, but it exists in Unicode.</div>
+<div class="note"><b>How many characters can 1 byte represent?</b> 1 byte = 8 bits, so 2<sup>8</sup> = 256 combinations. Without special techniques, 1 byte can represent 256 types of characters.</div></section><section class="step" data-i="2"><h2>Example: &quot;Hello&quot; in ASCII</h2><p>The string "Hello" converts in hexadecimal ASCII to: <b>H=48, e=65, l=6C, l=6C, o=6F</b>.</p>
+<p><b>Character-to-code converter</b> (type any characters, up to 12):</p>
+<input type="text" id="inp" value="Hello" maxlength="40" aria-label="Text">
 <div class="grid" id="out"></div>
-<p>جرّب حرف عربي وشوف إزاي ASCII مبيدعمهوش، بينما Unicode يدعمه.</p>
-
-</section><section class="step" data-i="3"><h2>٤. الترميز وفك الترميز</h2>
-<table><tr><th></th><th>Encoding (ترميز)</th><th>Decoding (فك الترميز)</th></tr>
-<tr><th>المعنى</th><td>تمثيل سلسلة نصية بأكواد الحروف</td><td>العكس: استرجاع النص من الأكواد</td></tr>
-<tr><th>الاتجاه</th><td>نص ← أكواد</td><td>أكواد ← نص</td></tr>
-<tr><th>مثال</th><td><bdi class="l">Hello ← 48 65 6C 6C 6F</bdi></td><td><bdi class="l">48 65 6C 6C 6F ← Hello</bdi></td></tr></table>
-
-</section><section class="step" data-i="4"><h2>٥. تلف الحروف (Character Corruption)</h2>
-<div class="key">تلف الحروف: خطأ ينتج عن عدم تطابق طريقة الترميز مع طريقة فك الترميز.</div>
-<p>لو النص اتكتب بطريقة وانفتح بطريقة تانية، الأرقام هي هي بس الحروف بتبان غلط. شوف المثال:</p>
-<table><tr><th>الكلمة الأصلية</th><td id="c1"></td></tr><tr><th>أكوادها (UTF-8)</th><td id="c2" style="direction:ltr;text-align:right"></td></tr><tr><th>فك الترميز بطريقة غلط</th><td id="c3" style="direction:ltr;text-align:right"></td></tr></table>
-<p>الرموز الغريبة في النتيجة هي تلف الحروف. الحل إن الفك يكون بنفس طريقة الترميز.</p>
-
-</section><section class="step" data-i="5"><h2>٦. الخط (Font)</h2>
-<div class="key">الخط (Font): بيانات شكل الحرف المقابل لكوده.</div>
-<p>الكود بيحدد أنهي حرف، والخط بيحدد شكله على الشاشة. نفس الكود ممكن يظهر بأشكال مختلفة حسب الخط. أمثلة من الدرس: <bdi class="l">Sans-serif</bdi> و <bdi class="l">Serif</bdi>.</p>
-
-</section><section class="step" data-i="6"><h2>ملخص الدرس</h2>
-<ol><li>كود الحرف: رقم فريد لكل حرف، ونظام الكود يلخص التطابق بين الحروف وأكوادها.</li>
-<li>ASCII للإنجليزية فقط، وUnicode لكل لغات العالم (صيغه UTF-8 وUTF-16).</li>
-<li>الترميز: نص إلى أكواد. فك الترميز: أكواد إلى نص.</li>
-<li>تلف الحروف يحصل لما الترميز وفك الترميز مش متطابقين.</li>
-<li>الخط (Font) هو شكل الحرف المقابل لكوده.</li>
-<li>البايت الواحد يمثل 256 نوع من الحروف.</li></ol>
-</section>
-<div class="row pn"><button class="btn" type="button" id="prev">السابق</button><button class="btn p" type="button" id="next">التالي</button></div></div></div>
-
+<p>Try an Arabic letter: ASCII does not support it, while Unicode does.</p></section><section class="step" data-i="3"><h2>Encoding and Decoding</h2><table><tr><th></th><th>Encoding</th><th>Decoding</th></tr>
+<tr><th>Meaning</th><td>Representing a text string with character codes</td><td>The reverse of encoding: restoring text from codes</td></tr>
+<tr><th>Direction</th><td>Text &rarr; codes</td><td>Codes &rarr; text</td></tr>
+<tr><th>Example</th><td><bdi class="l">Hello &rarr; 48 65 6C 6C 6F</bdi></td><td><bdi class="l">48 65 6C 6C 6F &rarr; Hello</bdi></td></tr></table></section><section class="step" data-i="4"><h2>Character Corruption</h2><div class="key"><b>Character Corruption:</b> an error resulting from a mismatch between encoding and decoding methods.</div>
+<p>If text is written with one method and opened with another, the numbers are the same but the characters appear wrong. Example:</p>
+<table><tr><th>Original word</th><td id="c1"></td></tr><tr><th>Its codes (UTF-8)</th><td id="c2"></td></tr><tr><th>Decoded with the wrong method</th><td id="c3"></td></tr></table>
+<p>The strange symbols in the result are character corruption. The fix is to decode with the same method used to encode.</p></section><section class="step" data-i="5"><h2>Font</h2><div class="key"><b>Font:</b> the shape data of a character corresponding to its code.</div>
+<p>The code decides which character it is; the font decides how it looks on screen. Examples: <bdi class="l">Sans-serif</bdi>, <bdi class="l">Serif</bdi>.</p></section><section class="step" data-i="6"><h2>Lesson Summary</h2><ol><li>A character code is a unique number for each character; a character code system summarizes the correspondence between characters and codes.</li>
+<li>ASCII supports English only; Unicode covers all world languages (formats: UTF-8 and UTF-16).</li>
+<li>Encoding: text to codes. Decoding: codes to text.</li>
+<li>Character corruption happens when encoding and decoding methods do not match.</li>
+<li>A font is the shape data of a character corresponding to its code.</li>
+<li>1 byte can represent 256 types of characters.</li></ol></section>
+<div class="row pn"><button class="btn" type="button" id="prev">Previous</button><button class="btn p" type="button" id="next">Next</button></div></div></div>
 <div id="exam" class="hide main">
 <h2>الامتحان: اختر الإجابة الصحيحة</h2>
 <p>10 أسئلة اختيار من متعدد. التصحيح فوري بعد كل إجابة، وما تقدرش تغيّرها. الدرجة النهائية تظهر بعد آخر سؤال.</p>
@@ -159,8 +139,8 @@ function conv(){const chars=Array.from($('inp').value).slice(0,12);const o=$('ou
 chars.forEach(ch=>{const b=Array.from(new TextEncoder().encode(ch));const cp=ch.codePointAt(0);const c=document.createElement('div');c.className='card';
 const row=(a,v)=>'<div class="ln"><span>'+a+'</span><bdi>'+v+'</bdi></div>';
 let h='<div class="ch"></div>';
-if(cp<128)h+=row('عشري',b[0])+row('سداسي عشر',hex(b[0]))+row('ثنائي',b[0].toString(2).padStart(8,'0'));
-else h+=row('ASCII','مش موجود')+row('Unicode','U+'+cp.toString(16).toUpperCase().padStart(4,'0'))+row('UTF-8',b.map(hex).join(' '));
+if(cp<128)h+=row('Decimal',b[0])+row('Hex',hex(b[0]))+row('Binary',b[0].toString(2).padStart(8,'0'));
+else h+=row('ASCII','Not in ASCII')+row('Unicode','U+'+cp.toString(16).toUpperCase().padStart(4,'0'))+row('UTF-8',b.map(hex).join(' '));
 c.innerHTML=h;c.querySelector('.ch').textContent=ch===' '?'␣':ch;o.appendChild(c)})}
 $('inp').oninput=conv;conv();
 (function(){const w='مرحبا';const b=Array.from(new TextEncoder().encode(w));$('c1').textContent=w;$('c2').textContent=b.map(hex).join(' ');$('c3').textContent=b.map(x=>String.fromCharCode(x)).join('')})();
@@ -194,13 +174,13 @@ let cur=0;const steps=[...document.querySelectorAll('.step')],navs=[...document.
 function show(i){cur=Math.max(0,Math.min(steps.length-1,i));seen.add(cur);steps.forEach((s,k)=>s.classList.toggle('on',k===cur));
 navs.forEach((n,k)=>{n.classList.toggle('on',k===cur);n.classList.toggle('done',seen.has(k)&&k!==cur)});
 $('pb').style.width=((cur+1)/steps.length*100)+'%';
-$('sc2').textContent='الخطوة '+(cur+1)+' من '+steps.length;
+$('sc2').textContent='Step '+(cur+1)+' of '+steps.length;
 $('prev').disabled=cur===0;
-$('next').textContent=cur===steps.length-1?'ابدأ الامتحان':'التالي';
+$('next').textContent=cur===steps.length-1?'Start the exam':'Next';
 window.scrollTo(0,0)}
 navs.forEach(n=>n.onclick=()=>show(+n.dataset.i));
 $('prev').onclick=()=>show(cur-1);
 $('next').onclick=()=>{cur===steps.length-1?tab('exam'):show(cur+1)};
-document.addEventListener('keydown',e=>{if($('learn').classList.contains('hide')||e.target.tagName==='INPUT')return;if(e.key==='ArrowLeft')show(cur+1);if(e.key==='ArrowRight')show(cur-1)});
+document.addEventListener('keydown',e=>{if($('learn').classList.contains('hide')||e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
 show(0);
 </script></body></html>
